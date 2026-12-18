@@ -1,0 +1,10 @@
+{
+	"name": "LinkedService_KeyVault",
+	"properties": {
+		"annotations": [],
+		"type": "AzureKeyVault",
+		"typeProperties": {
+			"baseUrl": "https://CareSync-E2E-KeyVault.vault.azure.net/"
+		}
+	}
+}
