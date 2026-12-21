@@ -1,0 +1,16 @@
+{
+	"name": "ADF-CareSync-practiceE2E",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "60149538-e5c6-4670-9752-9e83356ffde9",
+		"tenantId": "2eb8be11-b5f2-4e4a-8f26-05d64ece3892"
+	}
+}
