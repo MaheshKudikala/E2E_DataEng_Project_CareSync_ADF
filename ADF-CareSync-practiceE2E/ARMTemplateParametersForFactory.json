@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADF-CareSync-practiceE2E"
+		},
+		"LinkedService_DataLakeStorage_properties_typeProperties_url": {
+			"value": "https://caresyncproject2712.dfs.core.windows.net/"
+		},
+		"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://CareSync-E2E-KeyVault.vault.azure.net/"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_server": {
+			"value": "ep-sparkling-term-bi63442p-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"LinkedService_SQL_properties_typeProperties_server": {
+			"value": "caresync-server-practice.database.windows.net"
+		},
+		"LinkedService_SQL_properties_typeProperties_database": {
+			"value": "E2E-practice-sql-db-free"
+		},
+		"LinkedService_SQL_properties_typeProperties_userName": {
+			"value": "sqladmin"
+		}
+	}
+}

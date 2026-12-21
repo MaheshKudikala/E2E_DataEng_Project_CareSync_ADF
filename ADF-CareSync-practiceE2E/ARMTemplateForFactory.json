@@ -1,0 +1,130 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "ADF-CareSync-practiceE2E"
+		},
+		"LinkedService_DataLakeStorage_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresyncproject2712.dfs.core.windows.net/"
+		},
+		"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://CareSync-E2E-KeyVault.vault.azure.net/"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-sparkling-term-bi63442p-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"LinkedService_SQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresync-server-practice.database.windows.net"
+		},
+		"LinkedService_SQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "E2E-practice-sql-db-free"
+		},
+		"LinkedService_SQL_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "[concat(parameters('factoryName'), '/LinkedService_DataLakeStorage')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureBlobFS",
+				"typeProperties": {
+					"url": "[parameters('LinkedService_DataLakeStorage_properties_typeProperties_url')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LinkedService_KeyVault')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('LinkedService_KeyVault_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LinkedService_PostgresSQL')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "PostgreSqlV2",
+				"typeProperties": {
+					"server": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_server')]",
+					"port": 5432,
+					"database": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_database')]",
+					"username": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_username')]",
+					"password": {
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "LinkedService_KeyVault",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "postgres-pswd"
+					},
+					"sslMode": 2,
+					"authenticationType": "Basic"
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LinkedService_KeyVault')]"
+			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/LinkedService_SQL')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureSqlDatabase",
+				"typeProperties": {
+					"server": "[parameters('LinkedService_SQL_properties_typeProperties_server')]",
+					"database": "[parameters('LinkedService_SQL_properties_typeProperties_database')]",
+					"encrypt": "mandatory",
+					"trustServerCertificate": false,
+					"authenticationType": "SQL",
+					"userName": "[parameters('LinkedService_SQL_properties_typeProperties_userName')]",
+					"password": {
+						"type": "AzureKeyVaultSecret",
+						"store": {
+							"referenceName": "LinkedService_KeyVault",
+							"type": "LinkedServiceReference"
+						},
+						"secretName": "sql-pswd"
+					}
+				}
+			},
+			"dependsOn": [
+				"[concat(variables('factoryId'), '/linkedServices/LinkedService_KeyVault')]"
+			]
+		}
+	]
+}

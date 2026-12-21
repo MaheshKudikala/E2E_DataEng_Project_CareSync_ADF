@@ -1,0 +1,98 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "ADF-CareSync-practiceE2E"
+		},
+		"LinkedService_DataLakeStorage_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresyncproject2712.dfs.core.windows.net/"
+		},
+		"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://CareSync-E2E-KeyVault.vault.azure.net/"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-sparkling-term-bi63442p-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LinkedService_PostgresSQL_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"LinkedService_SQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresync-server-practice.database.windows.net"
+		},
+		"LinkedService_SQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "E2E-practice-sql-db-free"
+		},
+		"LinkedService_SQL_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "sqladmin"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "ADF-CareSync-practiceE2E_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LinkedService_DataLakeStorage_properties_typeProperties_url": {
+						"value": "[parameters('LinkedService_DataLakeStorage_properties_typeProperties_url')]"
+					},
+					"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LinkedService_KeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"LinkedService_PostgresSQL_properties_typeProperties_server": {
+						"value": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_server')]"
+					},
+					"LinkedService_PostgresSQL_properties_typeProperties_database": {
+						"value": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_database')]"
+					},
+					"LinkedService_PostgresSQL_properties_typeProperties_username": {
+						"value": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_username')]"
+					},
+					"LinkedService_SQL_properties_typeProperties_server": {
+						"value": "[parameters('LinkedService_SQL_properties_typeProperties_server')]"
+					},
+					"LinkedService_SQL_properties_typeProperties_database": {
+						"value": "[parameters('LinkedService_SQL_properties_typeProperties_database')]"
+					},
+					"LinkedService_SQL_properties_typeProperties_userName": {
+						"value": "[parameters('LinkedService_SQL_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
