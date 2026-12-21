@@ -1,0 +1,11 @@
+{
+	"name": "LS_ADLS_Caresync",
+	"properties": {
+		"description": "Linked service for caresync project to connect to ADL from ADF",
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://adlcaresynce2e.dfs.core.windows.net/"
+		}
+	}
+}
