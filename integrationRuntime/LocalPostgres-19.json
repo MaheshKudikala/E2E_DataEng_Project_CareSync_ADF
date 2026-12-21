@@ -1,0 +1,6 @@
+{
+	"name": "LocalPostgres-19",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}
