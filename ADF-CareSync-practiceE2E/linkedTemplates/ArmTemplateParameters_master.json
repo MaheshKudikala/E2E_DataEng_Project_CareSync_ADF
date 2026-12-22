@@ -5,29 +5,41 @@
 		"factoryName": {
 			"value": "ADF-CareSync-practiceE2E"
 		},
-		"LinkedService_DataLakeStorage_properties_typeProperties_url": {
-			"value": "https://caresyncproject2712.dfs.core.windows.net/"
+		"LS_ADB_FROM_ADF_properties_typeProperties_existingClusterId": {
+			"value": "1221-110830-t7pntvob"
 		},
-		"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
-			"value": "https://CareSync-E2E-KeyVault.vault.azure.net/"
+		"LS_ADLS_Caresync_properties_typeProperties_url": {
+			"value": "https://adlcaresynce2e.dfs.core.windows.net/"
 		},
-		"LinkedService_PostgresSQL_properties_typeProperties_server": {
+		"LS_Azure_SQL_properties_typeProperties_server": {
+			"value": "server-caresync-practice.database.windows.net"
+		},
+		"LS_Azure_SQL_properties_typeProperties_database": {
+			"value": "caresync-db"
+		},
+		"LS_Azure_SQL_properties_typeProperties_userName": {
+			"value": "caresyncadmin"
+		},
+		"LS_Keyvault_properties_typeProperties_baseUrl": {
+			"value": "https://caresync-keyvault-e2e.vault.azure.net/"
+		},
+		"LS_Local_PostgresSQL_properties_typeProperties_server": {
+			"value": "localhost"
+		},
+		"LS_Local_PostgresSQL_properties_typeProperties_database": {
+			"value": "caresync"
+		},
+		"LS_Local_PostgresSQL_properties_typeProperties_username": {
+			"value": "postgres"
+		},
+		"LS_PostgreSql_properties_typeProperties_server": {
 			"value": "ep-sparkling-term-bi63442p-pooler.c-5.ap-southeast-1.aws.neon.tech"
 		},
-		"LinkedService_PostgresSQL_properties_typeProperties_database": {
+		"LS_PostgreSql_properties_typeProperties_database": {
 			"value": "neondb"
 		},
-		"LinkedService_PostgresSQL_properties_typeProperties_username": {
+		"LS_PostgreSql_properties_typeProperties_username": {
 			"value": "neondb_owner"
-		},
-		"LinkedService_SQL_properties_typeProperties_server": {
-			"value": "caresync-server-practice.database.windows.net"
-		},
-		"LinkedService_SQL_properties_typeProperties_database": {
-			"value": "E2E-practice-sql-db-free"
-		},
-		"LinkedService_SQL_properties_typeProperties_userName": {
-			"value": "sqladmin"
 		},
 		"containerUri": {
 			"value": ""

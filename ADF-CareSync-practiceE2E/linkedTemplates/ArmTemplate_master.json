@@ -7,37 +7,53 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "ADF-CareSync-practiceE2E"
 		},
-		"LinkedService_DataLakeStorage_properties_typeProperties_url": {
+		"LS_ADB_FROM_ADF_properties_typeProperties_existingClusterId": {
 			"type": "string",
-			"defaultValue": "https://caresyncproject2712.dfs.core.windows.net/"
+			"defaultValue": "1221-110830-t7pntvob"
 		},
-		"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
+		"LS_ADLS_Caresync_properties_typeProperties_url": {
 			"type": "string",
-			"defaultValue": "https://CareSync-E2E-KeyVault.vault.azure.net/"
+			"defaultValue": "https://adlcaresynce2e.dfs.core.windows.net/"
 		},
-		"LinkedService_PostgresSQL_properties_typeProperties_server": {
+		"LS_Azure_SQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "server-caresync-practice.database.windows.net"
+		},
+		"LS_Azure_SQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "caresync-db"
+		},
+		"LS_Azure_SQL_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "caresyncadmin"
+		},
+		"LS_Keyvault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://caresync-keyvault-e2e.vault.azure.net/"
+		},
+		"LS_Local_PostgresSQL_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "localhost"
+		},
+		"LS_Local_PostgresSQL_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "caresync"
+		},
+		"LS_Local_PostgresSQL_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "postgres"
+		},
+		"LS_PostgreSql_properties_typeProperties_server": {
 			"type": "string",
 			"defaultValue": "ep-sparkling-term-bi63442p-pooler.c-5.ap-southeast-1.aws.neon.tech"
 		},
-		"LinkedService_PostgresSQL_properties_typeProperties_database": {
+		"LS_PostgreSql_properties_typeProperties_database": {
 			"type": "string",
 			"defaultValue": "neondb"
 		},
-		"LinkedService_PostgresSQL_properties_typeProperties_username": {
+		"LS_PostgreSql_properties_typeProperties_username": {
 			"type": "string",
 			"defaultValue": "neondb_owner"
-		},
-		"LinkedService_SQL_properties_typeProperties_server": {
-			"type": "string",
-			"defaultValue": "caresync-server-practice.database.windows.net"
-		},
-		"LinkedService_SQL_properties_typeProperties_database": {
-			"type": "string",
-			"defaultValue": "E2E-practice-sql-db-free"
-		},
-		"LinkedService_SQL_properties_typeProperties_userName": {
-			"type": "string",
-			"defaultValue": "sqladmin"
 		},
 		"containerUri": {
 			"type": "string",
@@ -66,29 +82,41 @@
 					"factoryName": {
 						"value": "[parameters('factoryName')]"
 					},
-					"LinkedService_DataLakeStorage_properties_typeProperties_url": {
-						"value": "[parameters('LinkedService_DataLakeStorage_properties_typeProperties_url')]"
+					"LS_ADLS_Caresync_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_Caresync_properties_typeProperties_url')]"
 					},
-					"LinkedService_KeyVault_properties_typeProperties_baseUrl": {
-						"value": "[parameters('LinkedService_KeyVault_properties_typeProperties_baseUrl')]"
+					"LS_Keyvault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LS_Keyvault_properties_typeProperties_baseUrl')]"
 					},
-					"LinkedService_PostgresSQL_properties_typeProperties_server": {
-						"value": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_server')]"
+					"LS_ADB_FROM_ADF_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('LS_ADB_FROM_ADF_properties_typeProperties_existingClusterId')]"
 					},
-					"LinkedService_PostgresSQL_properties_typeProperties_database": {
-						"value": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_database')]"
+					"LS_Azure_SQL_properties_typeProperties_server": {
+						"value": "[parameters('LS_Azure_SQL_properties_typeProperties_server')]"
 					},
-					"LinkedService_PostgresSQL_properties_typeProperties_username": {
-						"value": "[parameters('LinkedService_PostgresSQL_properties_typeProperties_username')]"
+					"LS_Azure_SQL_properties_typeProperties_database": {
+						"value": "[parameters('LS_Azure_SQL_properties_typeProperties_database')]"
 					},
-					"LinkedService_SQL_properties_typeProperties_server": {
-						"value": "[parameters('LinkedService_SQL_properties_typeProperties_server')]"
+					"LS_Azure_SQL_properties_typeProperties_userName": {
+						"value": "[parameters('LS_Azure_SQL_properties_typeProperties_userName')]"
 					},
-					"LinkedService_SQL_properties_typeProperties_database": {
-						"value": "[parameters('LinkedService_SQL_properties_typeProperties_database')]"
+					"LS_Local_PostgresSQL_properties_typeProperties_server": {
+						"value": "[parameters('LS_Local_PostgresSQL_properties_typeProperties_server')]"
 					},
-					"LinkedService_SQL_properties_typeProperties_userName": {
-						"value": "[parameters('LinkedService_SQL_properties_typeProperties_userName')]"
+					"LS_Local_PostgresSQL_properties_typeProperties_database": {
+						"value": "[parameters('LS_Local_PostgresSQL_properties_typeProperties_database')]"
+					},
+					"LS_Local_PostgresSQL_properties_typeProperties_username": {
+						"value": "[parameters('LS_Local_PostgresSQL_properties_typeProperties_username')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_server": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_server')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_database": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_database')]"
+					},
+					"LS_PostgreSql_properties_typeProperties_username": {
+						"value": "[parameters('LS_PostgreSql_properties_typeProperties_username')]"
 					}
 				}
 			},
