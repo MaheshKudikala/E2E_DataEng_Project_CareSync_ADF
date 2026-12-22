@@ -182,7 +182,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/caresync_workspace/E2E_DataEng_Project_CareSync_AzureDataBricks/Bronze_To_Silver",
+					"notebookPath": "/caresync_workspace/E2E_DataEng_Project_CareSync_AzureDataBricks/Bronze To Silver",
 					"baseParameters": {
 						"landing_timestamp": {
 							"value": "@variables('set_time')",
