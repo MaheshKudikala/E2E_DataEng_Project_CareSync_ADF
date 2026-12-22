@@ -227,7 +227,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "update ctrl.audit_log set status='Success', end_time= sysutcdatetime(), records_written='@{activity('Bronze To Silver').output.runOutput}'\n where adf_run_id=@{pipeline().parameters.adf_run_id} and table_id=@{pipeline().parameters.table_id}\n",
+								"value": "update ctrl.audit_log set status='Success', end_time= sysutcdatetime(), records_written=@{activity('Bronze To Silver').output.runOutput}\n where adf_run_id='@{pipeline().parameters.adf_run_id}' and table_id=@{pipeline().parameters.table_id}\n",
 								"type": "Expression"
 							}
 						}
