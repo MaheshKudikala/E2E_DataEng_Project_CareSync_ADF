@@ -48,6 +48,7 @@
 						"value": "@activity('Read Source Table Data').output.value",
 						"type": "Expression"
 					},
+					"isSequential": false,
 					"activities": [
 						{
 							"name": "Ingest from Source To Silver",
@@ -99,7 +100,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log(adf_run_id, table_id, stage, status, start_time) values(@{pipeline().parameters.adf_run_id},@{item().table_id},'source_to_silver','in_progress',sysutcdatetime())\n",
+											"value": "insert into ctrl.audit_log(adf_run_id, table_id, stage, status, start_time) values('@{pipeline().parameters.adf_run_id}',@{item().table_id},'source_to_silver','in_progress',sysutcdatetime())\n",
 											"type": "Expression"
 										}
 									}
@@ -135,7 +136,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "update ctrl.audit_log set status='Failed', end_time= sysutcdatetime()\n where adf_run_id=@{pipeline().parameters.adf_run_id} and table_id=@{item().table_id}\n",
+											"value": "update ctrl.audit_log set status='Failed', end_time= sysutcdatetime()\n where adf_run_id='@{pipeline().parameters.adf_run_id}' and table_id=@{item().table_id}\n",
 											"type": "Expression"
 										}
 									}
