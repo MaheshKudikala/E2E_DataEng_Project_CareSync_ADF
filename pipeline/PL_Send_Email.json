@@ -149,7 +149,7 @@
 				"typeProperties": {
 					"variableName": "logic_apps_body",
 					"value": {
-						"value": "{\n\"subject\":\"@{pipeline().globalParameters.env}\",\n\"email_recepients\": \"@{pipeline().globalParameters.email_recepient}\",\n\"body_header\":\"@{variables('body_header')}\",\n\"body_footer\": \"@{variables('body_footer')}\",\n\"status_table\": @{activity('Read All Table Status').output.value}\n}",
+						"value": "{\n\"subject\":\"@{variables('email_subject')}\",\n\"email_recepients\": \"@{pipeline().globalParameters.email_recepient}\",\n\"body_header\":\"@{variables('body_header')}\",\n\"body_footer\": \"@{variables('body_footer')}\",\n\"status_table\": @{activity('Read All Table Status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
