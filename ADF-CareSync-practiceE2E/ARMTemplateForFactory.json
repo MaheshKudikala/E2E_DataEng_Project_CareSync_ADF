@@ -616,6 +616,23 @@
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
 									}
+								},
+								{
+									"name": "Update Pipeline failed",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "Ingest from Source To Silver",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "Inner pipeline has failed",
+										"errorCode": "500"
+									}
 								}
 							]
 						}
@@ -1128,6 +1145,23 @@
 											}
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
+									}
+								},
+								{
+									"name": "Update Pipeline failed",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "Ingest from Source To Silver",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "Inner pipeline has failed",
+										"errorCode": "500"
 									}
 								}
 							]
