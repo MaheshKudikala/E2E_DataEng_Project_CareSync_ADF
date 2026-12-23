@@ -1,6 +1,12 @@
 {
 	"name": "ADF-CareSync-practiceE2E",
 	"properties": {
+		"globalParameters": {
+			"email_recepient": {
+				"type": "string",
+				"value": "maheshkumark2712@gmail.com"
+			}
+		},
 		"trustModeClaimForMi": {
 			"value": "Disabled",
 			"editable": true,
